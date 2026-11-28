@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git y GitHub - Presentación y Práctica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            animation: slideIn 0.5s ease;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-title {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .slide-subtitle {
+            font-size: 1.5em;
+            color: #666;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .tool-detail {
+            background: #f8f9ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .tool-detail h3 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .tool-detail p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .topic-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .topic-list li {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            font-size: 1.3em;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .topic-list li strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .code-example {
+            background: #2d3748;
+            color: #68d391;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            margin: 20px 0;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .card h4 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            background: #ffd93d;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .example-box {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #4caf50;
+            margin: 20px 0;
+        }
+
+        .example-box h4 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #ff9800;
+            margin: 20px 0;
+        }
+
+        .warning-box h4 {
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+
+        .command-list {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .command-list li {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+                height: 90vh;
+            }
+
+            .slide-title {
+                font-size: 2em;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .navigation {
+                bottom: 10px;
+            }
+
+            .nav-btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter" id="slideCounter">1 / 15</div>
+
+        <!-- Slide 1: Portada -->
+        <div class="slide active">
+            <h1 class="slide-title">🌿 Git y GitHub</h1>
+            <h2 class="slide-subtitle">Presentación y Práctica</h2>
+            <div style="text-align: center; margin-top: 100px;">
+                <h3 style="font-size: 2em; color: #666;">Control de Versiones Profesional</h3>
+                <p style="font-size: 1.3em; color: #888; margin-top: 20px;">Domina las herramientas que usan los desarrolladores en todo el mundo</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: ¿Qué es Git? -->
+        <div class="slide">
+            <h1 class="slide-title">🌿 ¿Qué es Git?</h1>
+            <div class="tool-detail">
+                <h3>Definición</h3>
+                <p>Git es un sistema de control de versiones distribuido que te permite rastrear cambios en tu código, colaborar con otros desarrolladores y mantener un historial completo de tu proyecto.</p>
+                
+                <h3>¿Por qué es importante?</h3>
+                <p>• <strong>Historial completo:</strong> Puedes ver quién cambió qué y cuándo<br>
+                • <strong>Trabajo en equipo:</strong> Múltiples personas pueden trabajar simultáneamente<br>
+                • <strong>Ramas (Branches):</strong> Experimenta sin afectar el código principal<br>
+                • <strong>Recuperación:</strong> Regresa a versiones anteriores cuando sea necesario<br>
+                • <strong>Respaldo distribuido:</strong> Cada desarrollador tiene una copia completa</p>
+                
+                <h3>Analogía</h3>
+                <p>Git es como un "punto de guardado" en un videojuego, pero mucho más poderoso. Puedes guardar el estado de tu proyecto en cualquier momento y regresar a ese punto cuando quieras.</p>
+            </div>
+        </div>
+
+        <!-- Slide 3: ¿Qué es GitHub? -->
+        <div class="slide">
+            <h1 class="slide-title">🐙 ¿Qué es GitHub?</h1>
+            <div class="tool-detail">
+                <h3>Definición</h3>
+                <p>GitHub es una plataforma en la nube que aloja repositorios Git. Es como una "red social" para desarrolladores donde puedes compartir código, colaborar en proyectos y mostrar tu trabajo.</p>
+                
+                <h3>Git vs GitHub</h3>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Git 🌿</h4>
+                        <p>• Software local<br>• Sistema de control de versiones<br>• Funciona offline<br>• Herramienta de línea de comandos</p>
+                    </div>
+                    <div class="card">
+                        <h4>GitHub 🐙</h4>
+                        <p>• Plataforma web<br>• Hosting de repositorios<br>• Requiere internet<br>• Interfaz gráfica + colaboración</p>
+                    </div>
+                </div>
+                
+                <h3>Características de GitHub</h3>
+                <p>• <strong>Repositorios públicos y privados</strong><br>
+                • <strong>Pull Requests:</strong> Revisa y discute cambios antes de integrarlos<br>
+                • <strong>Issues:</strong> Sistema de seguimiento de bugs y tareas<br>
+                • <strong>GitHub Actions:</strong> Automatización y CI/CD<br>
+                • <strong>Portafolio:</strong> Muestra tus proyectos a empleadores</p>
+            </div>
+        </div>
+
+        <!-- Slide 4: Instalación de Git -->
+        <div class="slide">
+            <h1 class="slide-title">⬇️ Instalación de Git</h1>
+            <div class="tool-detail">
+                <h3>Windows</h3>
+                <p>1. Descargar Git desde: <a href="https://git-scm.com/downloads" target="_blank" class="download-btn">Descargar Git</a></p>
+                <p>2. Ejecutar el instalador<br>
+                3. Usar las opciones recomendadas (siguiente, siguiente...)<br>
+                4. Importante: Seleccionar "Git Bash" como terminal</p>
+                
+                <h3>Verificar instalación</h3>
+                <p>Abre una terminal (CMD, PowerShell o Git Bash) y escribe:</p>
+                <div class="code-example">git --version
+# Debería mostrar algo como: git version 2.43.0</div>
+                
+                <h3>Configuración inicial (IMPORTANTE)</h3>
+                <div class="code-example">git config --global user.name "Tu Nombre"
+git config --global user.email "tuemail@ejemplo.com"
+
+# Verificar configuración
+git config --list</div>
+                
+                <div class="example-box">
+                    <h4>💡 Tip:</h4>
+                    <p>Usa el mismo email que usarás en GitHub para que tus commits se vinculen correctamente a tu perfil.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Conceptos Básicos -->
+        <div class="slide">
+            <h1 class="slide-title">📚 Conceptos Básicos de Git</h1>
+            <div class="tool-detail">
+                <h3>Repository (Repositorio)</h3>
+                <p>Es una carpeta que Git está rastreando. Contiene todo tu proyecto y su historial de cambios.</p>
+                
+                <h3>Commit</h3>
+                <p>Es un "punto de guardado" de tu proyecto. Cada commit tiene un mensaje que describe qué cambios hiciste.</p>
+                
+                <h3>Branch (Rama)</h3>
+                <p>Es una línea de desarrollo independiente. La rama principal se llama <span class="highlight">main</span> o <span class="highlight">master</span>.</p>
+                
+                <h3>Estados de archivos en Git</h3>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Working Directory</h4>
+                        <p>Archivos modificados pero no preparados</p>
+                    </div>
+                    <div class="card">
+                        <h4>Staging Area</h4>
+                        <p>Archivos preparados para commit</p>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Repository</h4>
+                        <p>Cambios guardados permanentemente</p>
+                    </div>
+                    <div class="card">
+                        <h4>Remote</h4>
+                        <p>Cambios en servidor (GitHub)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Comandos Básicos -->
+        <div class="slide">
+            <h1 class="slide-title">⚡ Comandos Básicos de Git</h1>
+            <div class="tool-detail">
+                <h3>Inicializar un repositorio</h3>
+                <div class="code-example">git init
+# Crea un nuevo repositorio Git en la carpeta actual</div>
+                
+                <h3>Ver el estado</h3>
+                <div class="code-example">git status
+# Muestra qué archivos han cambiado</div>
+                
+                <h3>Agregar archivos al staging</h3>
+                <div class="code-example">git add archivo.txt          # Agregar un archivo específico
+git add .                     # Agregar todos los archivos
+git add *.cs                  # Agregar todos los archivos .cs</div>
+                
+                <h3>Hacer un commit</h3>
+                <div class="code-example">git commit -m "Mensaje descriptivo de los cambios"
+
+# Ejemplo:
+git commit -m "Agregar página de login"
+git commit -m "Corregir bug en formulario de registro"</div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ Mensajes de commit:</h4>
+                    <p>Escribe mensajes claros y descriptivos. "fix" o "update" no son buenos mensajes. "Corregir validación de email en formulario" es mucho mejor.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Ver historial -->
+        <div class="slide">
+            <h1 class="slide-title">📜 Ver el Historial</h1>
+            <div class="tool-detail">
+                <h3>Ver todos los commits</h3>
+                <div class="code-example">git log
+# Muestra el historial completo
+
+git log --oneline
+# Versión compacta (una línea por commit)
+
+git log --graph --oneline --all
+# Vista gráfica de las ramas</div>
+                
+                <h3>Ver cambios específicos</h3>
+                <div class="code-example">git show
+# Muestra el último commit
+
+git show abc123
+# Muestra un commit específico (abc123 es el hash del commit)
+
+git diff
+# Muestra los cambios no guardados</div>
+                
+                <div class="example-box">
+                    <h4>💡 Navegando en git log:</h4>
+                    <p>• Presiona <strong>Enter</strong> para avanzar<br>
+                    • Presiona <strong>q</strong> para salir<br>
+                    • Presiona <strong>/</strong> para buscar</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Trabajando con Ramas -->
+        <div class="slide">
+            <h1 class="slide-title">🌳 Trabajando con Ramas (Branches)</h1>
+            <div class="tool-detail">
+                <h3>¿Por qué usar ramas?</h3>
+                <p>Las ramas te permiten desarrollar nuevas características sin afectar el código principal. Es como tener una "copia temporal" donde experimentar.</p>
+                
+                <h3>Comandos de ramas</h3>
+                <div class="code-example">git branch
+# Ver todas las ramas
+
+git branch nueva-funcionalidad
+# Crear una nueva rama
+
+git checkout nueva-funcionalidad
+# Cambiar a esa rama
+
+git checkout -b otra-funcionalidad
+# Crear y cambiar a una nueva rama en un solo comando
+
+git branch -d rama-vieja
+# Eliminar una rama</div>
+                
+                <h3>Fusionar ramas (Merge)</h3>
+                <div class="code-example"># 1. Cambiar a la rama principal
+git checkout main
+
+# 2. Fusionar la otra rama
+git merge nueva-funcionalidad
+
+# 3. Eliminar la rama ya fusionada (opcional)
+git branch -d nueva-funcionalidad</div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Práctica Local -->
+        <div class="slide">
+            <h1 class="slide-title">💻 Práctica: Proyecto Local</h1>
+            <div class="tool-detail">
+                <h3>Ejercicio 1: Crear tu primer repositorio</h3>
+                <div class="code-example"># 1. Crear una carpeta para tu proyecto
+mkdir mi-primer-proyecto
+cd mi-primer-proyecto
+
+# 2. Inicializar Git
+git init
+
+# 3. Crear un archivo
+echo "# Mi Primer Proyecto" > README.md
+
+# 4. Ver el estado
+git status
+
+# 5. Agregar el archivo
+git add README.md
+
+# 6. Hacer commit
+git commit -m "Primer commit: agregar README"
+
+# 7. Ver el historial
+git log</div>
+                
+                <div class="example-box">
+                    <h4>🎯 Objetivo:</h4>
+                    <p>Familiarizarte con el flujo básico: crear, agregar, commit, revisar.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Conectar con GitHub -->
+        <div class="slide">
+            <h1 class="slide-title">🔗 Conectar con GitHub</h1>
+            <div class="tool-detail">
+                <h3>Paso 1: Crear cuenta en GitHub</h3>
+                <p>Ve a <a href="https://github.com" target="_blank" class="download-btn">GitHub.com</a> y crea una cuenta gratuita.</p>
+                
+                <h3>Paso 2: Crear un repositorio en GitHub</h3>
+                <p>1. Haz clic en el botón "+" → "New repository"<br>
+                2. Dale un nombre (sin espacios, usa guiones)<br>
+                3. Selecciona "Public" o "Private"<br>
+                4. NO marques "Initialize with README" (ya lo tienes localmente)<br>
+                5. Haz clic en "Create repository"</p>
+                
+                <h3>Paso 3: Conectar tu repositorio local</h3>
+                <div class="code-example"># Agregar el repositorio remoto
+git remote add origin https://github.com/tu-usuario/tu-repo.git
+
+# Subir tu código
+git push -u origin main
+
+# O si tu rama se llama master:
+git push -u origin master</div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ Autenticación:</h4>
+                    <p>GitHub ya no acepta contraseñas. Necesitarás un "Personal Access Token" o configurar SSH. Te guiaré en esto.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Comandos Push y Pull -->
+        <div class="slide">
+            <h1 class="slide-title">⬆️⬇️ Push y Pull</h1>
+            <div class="tool-detail">
+                <h3>git push - Subir cambios</h3>
+                <div class="code-example">git push
+# Sube tus commits al repositorio remoto (GitHub)
+
+git push origin main
+# Especifica la rama exacta
+
+git push -u origin main
+# Primera vez: establece tracking automático</div>
+                
+                <h3>git pull - Descargar cambios</h3>
+                <div class="code-example">git pull
+# Descarga y fusiona cambios del repositorio remoto
+
+git pull origin main
+# Especifica la rama exacta</div>
+                
+                <h3>git clone - Clonar un repositorio</h3>
+                <div class="code-example">git clone https://github.com/usuario/repositorio.git
+# Descarga un repositorio completo a tu computadora</div>
+                
+                <div class="example-box">
+                    <h4>💡 Flujo típico de trabajo:</h4>
+                    <p>1. <strong>git pull</strong> - Actualiza tu copia local<br>
+                    2. Haz cambios en tu código<br>
+                    3. <strong>git add .</strong> - Prepara los cambios<br>
+                    4. <strong>git commit -m "..."</strong> - Guarda los cambios<br>
+                    5. <strong>git push</strong> - Sube al servidor</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Archivo .gitignore -->
+        <div class="slide">
+            <h1 class="slide-title">🚫 .gitignore</h1>
+            <div class="tool-detail">
+                <h3>¿Qué es .gitignore?</h3>
+                <p>Es un archivo especial que le dice a Git qué archivos o carpetas NO debe rastrear. Esto es crucial para no subir archivos innecesarios o sensibles.</p>
+                
+                <h3>Archivos comunes que NO debes subir:</h3>
+                <p>• <strong>Archivos de compilación:</strong> bin/, obj/, *.exe<br>
+                • <strong>Configuraciones locales:</strong> .vs/, .vscode/<br>
+                • <strong>Paquetes:</strong> node_modules/, packages/<br>
+                • <strong>Información sensible:</strong> appsettings.Development.json, .env<br>
+                • <strong>Archivos del sistema:</strong> .DS_Store, Thumbs.db</p>
+                
+                <h3>Ejemplo de .gitignore para .NET</h3>
+                <div class="code-example">## Ignorar binarios y compilados
+bin/
+obj/
+*.dll
+*.exe
+
+## Ignorar configuración de Visual Studio
+.vs/
+*.user
+*.suo
+
+## Ignorar paquetes de NuGet
+packages/
+
+## Ignorar archivos de configuración local
+appsettings.Development.json</div>
+                
+                <div class="example-box">
+                    <h4>💡 Consejo Pro:</h4>
+                    <p>GitHub tiene plantillas de .gitignore. Cuando creas un repositorio, puedes seleccionar "VisualStudio" como plantilla.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Práctica con GitHub -->
+        <div class="slide">
+            <h1 class="slide-title">🎯 Práctica: Proyecto Completo</h1>
+            <div class="tool-detail">
+                <h3>Ejercicio 2: Proyecto con GitHub</h3>
+                <div class="code-example"># 1. Crear proyecto local
+mkdir proyecto-cafeteria
+cd proyecto-cafeteria
+git init
+
+# 2. Crear archivos básicos
+echo "# Sistema de Cafetería" > README.md
+echo "bin/
+obj/
+.vs/" > .gitignore
+
+# 3. Primer commit
+git add .
+git commit -m "Inicio del proyecto"
+
+# 4. Crear repositorio en GitHub (hazlo en la web)
+# 5. Conectar y subir
+git remote add origin https://github.com/tu-usuario/proyecto-cafeteria.git
+git push -u origin main
+
+# 6. Crear una nueva funcionalidad en rama
+git checkout -b feature/menu
+echo "# Menú de la Cafetería" > menu.md
+git add menu.md
+git commit -m "Agregar archivo de menú"
+git push origin feature/menu
+
+# 7. Volver a main y fusionar
+git checkout main
+git merge feature/menu
+git push</div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Comandos Útiles Adicionales -->
+        <div class="slide">
+            <h1 class="slide-title">🛠️ Comandos Útiles Adicionales</h1>
+            <div class="tool-detail">
+                <h3>Deshacer cambios</h3>
+                <div class="code-example"># Descartar cambios en un archivo (antes de add)
+git checkout -- archivo.txt
+
+# Quitar archivo del staging (después de add)
+git reset archivo.txt
+
+# Deshacer último commit (mantiene cambios)
+git reset --soft HEAD~1
+
+# Deshacer último commit (elimina cambios)
+git reset --hard HEAD~1</div>
+                
+                <h3>Ver información de repositorio remoto</h3>
+                <div class="code-example">git remote -v
+# Ver URLs de repositorios remotos
+
+git fetch
+# Descargar cambios sin fusionar
+
+git branch -a
+# Ver todas las ramas (locales y remotas)</div>
+                
+                <h3>Atajos útiles</h3>
+                <div class="code-example">git commit -am "mensaje"
+# add + commit en un comando (solo archivos ya rastreados)
+
+git log --oneline --graph --decorate --all
+# Vista bonita del historial (puedes crear un alias)</div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Resumen y Mejores Prácticas -->
+        <div class="slide">
+            <h1 class="slide-title">🎓 Resumen y Mejores Prácticas</h1>
+            <div class="tool-detail">
+                <h3>Comandos esenciales que debes memorizar:</h3>
+                <div class="command-list">
+                    <ul class="topic-list">
+                        <li><strong>git init</strong> - Inicializar repositorio</li>
+                        <li><strong>git status</strong> - Ver estado</li>
+                        <li><strong>git add .</strong> - Agregar archivos</li>
+                        <li><strong>git commit -m "..."</strong> - Guardar cambios</li>
+                        <li><strong>git push</strong> - Subir a GitHub</li>
+                        <li><strong>git pull</strong> - Descargar de GitHub</li>
+                        <li><strong>git clone</strong> - Clonar repositorio</li>
+                        <li><strong>git branch</strong> - Gestionar ramas</li>
+                    </ul>
+                </div>
+                
+                <h3>✅ Mejores prácticas:</h3>
+                <p>• Haz commits frecuentes y pequeños<br>
+                • Escribe mensajes de commit claros y descriptivos<br>
+                • Siempre haz <strong>git pull</strong> antes de <strong>git push</strong><br>
+                • Usa ramas para nuevas funcionalidades<br>
+                • Revisa <strong>git status</strong> frecuentemente<br>
+                • Usa .gitignore desde el inicio<br>
+                • No subas información sensible (contraseñas, API keys)</p>
+                
+                <h3>📚 Recursos adicionales:</h3>
+                <p>• <a href="https://git-scm.com/doc" target="_blank">Documentación oficial de Git</a><br>
+                • <a href="https://docs.github.com" target="_blank">GitHub Docs</a><br>
+                • <a href="https://learngitbranching.js.org/" target="_blank">Learn Git Branching (interactivo)</a></p>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <h2 style="color: #764ba2;">¿Preguntas? 🤔</h2>
+                    <p style="font-size: 1.2em; color: #666; margin-top: 20px;">¡Ahora a practicar!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">⬅ Anterior</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente ➡</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            if (n >= totalSlides) {
+                currentSlide = totalSlides - 1;
+            } else if (n < 0) {
+                currentSlide = 0;
+            } else {
+                currentSlide = n;
+            }
+            
+            slides[currentSlide].classList.add('active');
+            
+            // Actualizar contador
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            
+            // Actualizar botones
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+            
+            // Scroll al inicio del slide
+            slides[currentSlide].scrollTop = 0;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Navegar con teclado
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // Inicializar
+        showSlide(0);
+    </script>
+</body>
+</html>
